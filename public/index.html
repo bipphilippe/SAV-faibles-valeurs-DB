@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des codes GenCode - SAV Faibles Valeurs</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Interface de Gestion des Codes GenCode</h1>
+            <p class="subtitle">Recherche et traitement SAV pour produits faibles valeurs</p>
+        </header>
+
+        <main>
+            <div class="search-section">
+                <div class="input-group">
+                    <label for="gencode">Code GenCode (13 chiffres):</label>
+                    <input type="text" id="gencode" placeholder="Saisissez un code à 13 chiffres" maxlength="13">
+                    <button id="search-btn">Rechercher</button>
+                </div>
+                
+                <div id="error-message" class="error hidden"></div>
+            </div>
+
+            <div id="results-section" class="results hidden">
+                <h2>Résultats de la recherche</h2>
+                <div id="gencode-result" class="result-card hidden">
+                    <h3>Code GenCode trouvé</h3>
+                    <div class="result-content">
+                        <p><strong>Code:</strong> <span id="found-code"></span></p>
+                        <p><strong>Marque:</strong> <span id="found-brand"></span></p>
+                        <p><strong>Situation:</strong> <span id="found-situation"></span></p>
+                        <div id="low-value-indicator" class="low-value hidden">
+                            <span class="icon">⚠️</span>
+                            <span>Produit faible valeur détecté (F9)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="brand-search" class="result-card hidden">
+                    <h3>Code GenCode non trouvé</h3>
+                    <p>Veuillez saisir la marque du produit :</p>
+                    <div class="input-group">
+                        <input type="text" id="brand-input" placeholder="Nom de la marque">
+                        <button id="brand-search-btn">Rechercher marque</button>
+                    </div>
+                </div>
+
+                <div id="brand-result" class="result-card hidden">
+                    <h3>Traitement SAV</h3>
+                    <div class="result-content">
+                        <p><strong>Marque:</strong> <span id="brand-name"></span></p>
+                        <p><strong>Traitement SAV:</strong> <span id="sav-treatment"></span></p>
+                    </div>
+                </div>
+
+                <div id="call-sav" class="result-card error hidden">
+                    <h3>Action requise</h3>
+                    <p><strong>⚠️ Marque non trouvée - Il faut appeler le SAV</strong></p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2025 - Interface de gestion des codes GenCode</p>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
